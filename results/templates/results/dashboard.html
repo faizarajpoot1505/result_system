@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 900px;
+            margin: auto;
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        h3 {
+            margin-top: 30px;
+            color: #444;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        table th, table td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #9677b7;
+            color: #fff;
+            border-bottom: 2px solid #555;
+        }
+
+        table tr:nth-child(even) {
+            background-color: #f0f0f0;
+        }
+
+        table tr:hover {
+            background-color: #e0e0ff;
+        }
+
+        .summary {
+            margin-top: 20px;
+            font-size: 15px;
+            color: #333;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .buttons a, .buttons button {
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: none;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buttons a {
+            background: #b793de;
+            background: linear-gradient(135deg, #9571bb, #2575fc);
+            color: #fff;
+        }
+
+        .buttons a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .buttons button {
+            background-color: #d48d8d;
+            color: #fff;
+        }
+
+        .buttons button:hover {
+            background-color: #ed9898;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Welcome, {{ student.user.username }}</h2>
+        <p>Roll Number: {{ student.roll_number }}</p>
+        <p>Class: {{ student.class_name }}</p>
+
+        <h3>Your Results</h3>
+        <table>
+            <tr>
+                <th>Subject</th>
+                <th>Obtained Marks</th>
+                <th>Total Marks</th>
+                <th>Grade</th>
+            </tr>
+            {% for r in results %}
+            <tr>
+                <td>{{ r.subject.name }}</td>
+                <td>{{ r.obtained_marks }}</td>
+                <td>{{ r.subject.total_marks }}</td>
+                <td>{{ r.calculate_grade }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <div class="summary">
+            <p>Total Marks Obtained: {{ total_obtained }} / {{ total_marks }}</p>
+            <p>Percentage: {{ percentage }}%</p>
+        </div>
+
+        <div class="buttons">
+            <a href="{% url 'report_pdf' %}">Download Report Card (PDF)</a>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
